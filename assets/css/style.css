@@ -238,7 +238,10 @@ body.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotat
    render, so the close looked like it had no animation at all. */
 .lb { position: fixed; inset: 0; height: 100dvh; z-index: 200; background: rgba(8,8,9,0.97); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s; }
 .lb.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.35s var(--ease); }
-.lb img { max-width: 92vw; max-height: 86vh; object-fit: contain; box-shadow: 0 30px 80px rgba(0,0,0,0.6); user-select: none; will-change: transform, opacity; }
+.lb img, .lb video { max-width: 92vw; max-height: 86vh; object-fit: contain; box-shadow: 0 30px 80px rgba(0,0,0,0.6); user-select: none; will-change: transform, opacity; }
+/* Image is the default-visible element; main.js toggles which one shows via
+   display, matching its own initial activeEl = lbImg state. */
+.lb video { display: none; background: #000; }
 .lb-close, .lb-nav { position: absolute; background: none; border: 0; color: var(--text); cursor: pointer; opacity: 0.7; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
 .lb-close:hover, .lb-nav:hover { opacity: 1; }
 .lb-close { top: 24px; right: 28px; font-size: 30px; line-height: 1; }
@@ -265,15 +268,30 @@ body.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotat
 .g3d-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.92); transition: filter 0.6s var(--ease), transform 0.8s var(--ease), opacity 0.3s var(--ease); }
 .g3d-item::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--line-soft); pointer-events: none; }
 
+/* Video tiles: same grid/hover treatment as photos (grayscale-to-color,
+   scale on hover) — a static poster frame plus a play badge, deliberately
+   sober rather than an auto-playing preview or the WebGL water/tilt effect,
+   which is built for a still photo coming alive, not for video. */
+.is-video .play-badge {
+  position: absolute; inset: 0; margin: auto; width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: rgba(11,11,12,0.55); backdrop-filter: blur(2px);
+  color: var(--text); font-size: 18px; pointer-events: none;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .g3d-item img { filter: grayscale(0.85) contrast(1.05) brightness(0.82); }
   .g3d-item:hover img { filter: grayscale(0) contrast(1) brightness(1); transform: scale(1.045); }
+  .is-video:hover .play-badge { transform: scale(1.12); background: rgba(11,11,12,0.75); }
 }
 
 /* Once the WebGL layer confirms a frame, it draws each photo as a real 3D
    plane over the same spot — hide the flat DOM image but keep it (it's still
-   the actual click/keyboard/screen-reader target underneath). */
-.gallery-gl-ready .g3d-item img { opacity: 0; }
+   the actual click/keyboard/screen-reader target underneath). Video tiles
+   opt out of the WebGL layer entirely (see gallery-webgl.js), so nothing
+   ever draws over their poster — it must stay visible. */
+.gallery-gl-ready .g3d-item:not(.is-video) img { opacity: 0; }
 
 /* Shared full-viewport canvas the WebGL layer positions its planes onto. */
 .gallery-gl-canvas { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }

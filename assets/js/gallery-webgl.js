@@ -20,7 +20,10 @@
   var saveData = navigator.connection && navigator.connection.saveData;
   if (reduceMotion || saveData) return;
 
-  var items = Array.prototype.slice.call(document.querySelectorAll(".g3d-item"));
+  // Video tiles (.is-video) opt out: the water/tilt effect is built for a
+  // still photo coming alive under the cursor, not for something already
+  // moving — they get a plain poster + play badge instead (see style.css).
+  var items = Array.prototype.slice.call(document.querySelectorAll(".g3d-item:not(.is-video)"));
   if (!items.length) return;
 
   init().catch(function (e) { console.error("[gallery-webgl]", e); });
