@@ -254,7 +254,7 @@ body.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotat
 .g3d-head h2 .head-mask-inner { display: inline-block; }
 
 .g3d-viewport { overflow: hidden; }
-.g3d-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding-inline: clamp(20px, 5vw, 56px); perspective: 1200px; }
+.g3d-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding-inline: clamp(20px, 5vw, 56px); }
 .g3d-item { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; background: var(--bg-card); cursor: zoom-in; will-change: transform, opacity; }
 .g3d-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.92); transition: filter 0.6s var(--ease), transform 0.8s var(--ease), opacity 0.3s var(--ease); }
 .g3d-item::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--line-soft); pointer-events: none; }

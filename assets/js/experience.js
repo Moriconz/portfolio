@@ -113,18 +113,20 @@
     }
 
     // Plain responsive grid everywhere — no pin, no horizontal scroll-jacking.
-    // Where gallery-webgl.js is active (desktop, pointer-fine) it draws each
-    // photo as a real 3D plane over this grid and hides the flat <img>; this
-    // per-item entrance is what actually shows on touch/reduced-motion, and
-    // is what's briefly visible on desktop before the WebGL layer's first
-    // frame lands.
-    var narrow = window.matchMedia("(max-width: 640px)").matches;
-    var tilt = narrow ? 8 : 18;
-    section.querySelectorAll(".g3d-item").forEach(function (item, i) {
+    // gallery-webgl.js (now active on every device, not just desktop) draws
+    // each photo as a real 3D plane over this grid and hides the flat <img>;
+    // the real depth/tilt is entirely its job. This entrance is deliberately
+    // a flat opacity+y fade (no rotateY/scale/perspective): a second CSS 3D
+    // transform system fighting the WebGL layer's per-frame layout reads on
+    // the same elements was the actual cause of the scroll stutter reported
+    // on Safari, not just extra cost — a plain fade is what's briefly visible
+    // before WebGL's first frame lands, and the permanent fallback when it
+    // can't run at all (reduced-motion, save-data, WebGL failure).
+    section.querySelectorAll(".g3d-item").forEach(function (item) {
       gsap.fromTo(item,
-        { opacity: 0, z: narrow ? -80 : -260, rotateY: i % 2 ? tilt : -tilt, scale: 0.88, y: 46 },
-        { opacity: 1, z: 0, rotateY: 0, scale: 1, y: 0, ease: "none",
-          scrollTrigger: { trigger: item, start: "top 94%", end: "top 55%", scrub: 0.4 } }
+        { opacity: 0, y: 32 },
+        { opacity: 1, y: 0, ease: "none",
+          scrollTrigger: { trigger: item, start: "top 94%", end: "top 65%", scrub: 0.4 } }
       );
     });
   }
