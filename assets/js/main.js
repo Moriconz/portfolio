@@ -81,7 +81,12 @@
   // Shared navigation animation for buttons, arrow keys and swipe alike: the
   // current photo slides out in the given direction, the next one slides in
   // from the opposite edge. dir: 1 = next (left), -1 = previous (right).
+  // sliding guards against a rapid-fire second call (e.g. mashing the arrow
+  // key) landing its setTimeout mid-way through the first and clobbering it.
+  var sliding = false;
   function slide(dir) {
+    if (sliding) return;
+    sliding = true;
     lbImg.style.transition = "transform " + SLIDE_MS + "ms var(--ease), opacity " + SLIDE_MS + "ms var(--ease)";
     lbImg.style.transform = "translateX(" + dir * -70 + "px)";
     lbImg.style.opacity = "0";
@@ -93,42 +98,61 @@
       lbImg.style.transition = "transform " + SLIDE_MS + "ms var(--ease), opacity " + SLIDE_MS + "ms var(--ease)";
       lbImg.style.transform = "translateX(0)";
       lbImg.style.opacity = "1";
+      sliding = false;
     }, SLIDE_MS);
   }
+
+  var OPEN_MS = 480, CLOSE_MS = 350; // CLOSE_MS matches .lb's own opacity transition in style.css
 
   // Opens with the clicked thumbnail visually growing into the full photo
   // (FLIP: measure the thumbnail's box, start the lightbox image transformed
   // to match it, then let it transition back to its natural centered size).
+  // The end box is computed analytically from the *thumbnail's* own natural
+  // size (same photo, same aspect ratio as the full image) rather than by
+  // measuring the lightbox <img> after it loads — waiting for the full-res
+  // image let the dark overlay fade in first and finish well before the
+  // photo itself started moving, which is why the effect barely read as
+  // "growing out of the grid": start and reveal now happen on the same
+  // frame, so the two motions stay in sync.
   function open(i, sourceImg) {
     show(i);
     lb.classList.add("open");
     document.body.style.overflow = "hidden";
-    if (!sourceImg) return;
+    if (!sourceImg || !sourceImg.naturalWidth) return;
     var startRect = sourceImg.getBoundingClientRect();
-    var ready = lbImg.complete ? Promise.resolve() : new Promise(function (res) { lbImg.onload = res; });
-    ready.then(function () {
-      requestAnimationFrame(function () {
-        var endRect = lbImg.getBoundingClientRect();
-        var dx = (startRect.left + startRect.width / 2) - (endRect.left + endRect.width / 2);
-        var dy = (startRect.top + startRect.height / 2) - (endRect.top + endRect.height / 2);
-        var sx = startRect.width / endRect.width, sy = startRect.height / endRect.height;
-        lbImg.style.transition = "none";
-        lbImg.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
-        lbImg.style.opacity = "0.5";
-        lbImg.offsetHeight;
-        lbImg.style.transition = "transform 0.45s var(--ease), opacity 0.3s var(--ease)";
-        lbImg.style.transform = "";
-        lbImg.style.opacity = "1";
-      });
+    var maxW = window.innerWidth * 0.92, maxH = window.innerHeight * 0.86;
+    var scale = Math.min(maxW / sourceImg.naturalWidth, maxH / sourceImg.naturalHeight, 1);
+    var endW = sourceImg.naturalWidth * scale, endH = sourceImg.naturalHeight * scale;
+    var endLeft = (window.innerWidth - endW) / 2, endTop = (window.innerHeight - endH) / 2;
+    var dx = (startRect.left + startRect.width / 2) - (endLeft + endW / 2);
+    var dy = (startRect.top + startRect.height / 2) - (endTop + endH / 2);
+    var sx = startRect.width / endW, sy = startRect.height / endH;
+    lbImg.style.transition = "none";
+    lbImg.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
+    lbImg.style.opacity = "0.6";
+    lbImg.offsetHeight; // force reflow before releasing the transition below
+    requestAnimationFrame(function () {
+      // Guards a rare but real race: if close() ran before this frame landed
+      // (very fast tap, or a throttled/backgrounded tab delaying the frame),
+      // applying the fly-in here would silently overwrite the close animation.
+      if (!lb.classList.contains("open")) return;
+      lbImg.style.transition = "transform " + OPEN_MS + "ms var(--ease), opacity " + (OPEN_MS * 0.7) + "ms var(--ease)";
+      lbImg.style.transform = "";
+      lbImg.style.opacity = "1";
     });
   }
 
   function close() {
     lb.classList.remove("open");
     document.body.style.overflow = "";
-    lbImg.style.transition = "";
-    lbImg.style.transform = "";
-    lbImg.style.opacity = "";
+    lbImg.style.transition = "transform " + CLOSE_MS + "ms var(--ease), opacity " + CLOSE_MS + "ms var(--ease)";
+    lbImg.style.transform = "scale(0.88)";
+    lbImg.style.opacity = "0";
+    setTimeout(function () {
+      lbImg.style.transition = "";
+      lbImg.style.transform = "";
+      lbImg.style.opacity = "";
+    }, CLOSE_MS);
   }
 
   triggers.forEach(function (el, i) {
@@ -148,24 +172,42 @@
   });
 
   /* Swipe on touch — the photo follows the finger in real time, then either
-     completes the slide transition (past the threshold) or snaps back. */
-  var dragging = false, dragStartX = 0, dragX = 0;
+     completes the slide transition (past the threshold) or snaps back.
+     A horizontal drag starting anywhere in the lightbox (including near the
+     screen edge) was also being read by the browser itself as its native
+     swipe-back/forward gesture, closing the whole page instead of just
+     changing photos. Once a drag is confirmed horizontal we preventDefault()
+     on touchmove to claim the gesture for the lightbox — that requires a
+     non-passive listener, since passive ones can't call preventDefault. A
+     short axis-lock (skip until the finger has clearly moved one way or the
+     other) keeps this from misfiring on an incidental vertical touch. */
+  var dragging = false, dragStartX = 0, dragStartY = 0, dragX = 0, dragAxis = null;
   lb.addEventListener("touchstart", function (e) {
     if (e.touches.length !== 1) return;
     dragging = true;
+    dragAxis = null;
     dragStartX = e.touches[0].clientX;
+    dragStartY = e.touches[0].clientY;
     lbImg.style.transition = "none";
   }, { passive: true });
   lb.addEventListener("touchmove", function (e) {
     if (!dragging) return;
-    dragX = e.touches[0].clientX - dragStartX;
+    var x = e.touches[0].clientX, y = e.touches[0].clientY;
+    if (!dragAxis) {
+      if (Math.abs(x - dragStartX) < 8 && Math.abs(y - dragStartY) < 8) return;
+      dragAxis = Math.abs(x - dragStartX) > Math.abs(y - dragStartY) ? "x" : "y";
+    }
+    if (dragAxis !== "x") return;
+    e.preventDefault();
+    dragX = x - dragStartX;
     lbImg.style.transform = "translateX(" + dragX + "px)";
     lbImg.style.opacity = String(Math.max(1 - Math.abs(dragX) / 400, 0.5));
-  }, { passive: true });
+  }, { passive: false });
   lb.addEventListener("touchend", function () {
     if (!dragging) return;
     dragging = false;
-    var dx = dragX; dragX = 0;
+    var dx = dragAxis === "x" ? dragX : 0;
+    dragX = 0; dragAxis = null;
     if (Math.abs(dx) > 60) {
       slide(dx < 0 ? 1 : -1);
     } else {

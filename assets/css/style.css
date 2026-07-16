@@ -231,9 +231,13 @@ body.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotat
 /* ---------- Lightbox ---------- */
 /* visibility/pointer-events (not display) gate interaction while closed, so
    opacity can actually transition on open — display:none has no "previous
-   frame" to animate from. */
-.lb { position: fixed; inset: 0; height: 100dvh; z-index: 200; background: rgba(8,8,9,0.97); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s var(--ease); }
-.lb.open { opacity: 1; visibility: visible; pointer-events: auto; }
+   frame" to animate from. visibility itself switches instantly when opening
+   (no delay, so it's there for the fade-in) but only after the fade-out
+   finishes when closing — without that delay, visibility:hidden applied
+   instantly on close and the opacity transition never had anything to
+   render, so the close looked like it had no animation at all. */
+.lb { position: fixed; inset: 0; height: 100dvh; z-index: 200; background: rgba(8,8,9,0.97); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s; }
+.lb.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.35s var(--ease); }
 .lb img { max-width: 92vw; max-height: 86vh; object-fit: contain; box-shadow: 0 30px 80px rgba(0,0,0,0.6); user-select: none; will-change: transform, opacity; }
 .lb-close, .lb-nav { position: absolute; background: none; border: 0; color: var(--text); cursor: pointer; opacity: 0.7; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
 .lb-close:hover, .lb-nav:hover { opacity: 1; }
