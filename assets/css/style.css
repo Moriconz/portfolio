@@ -355,4 +355,13 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  /* The universal rule above collapses every transition to 0.01ms, including
+     the lightbox's — silently killing its open/close animation for anyone
+     with reduced-motion on, even though a brief low-amplitude scale+fade on
+     an explicit user action isn't the continuous/parallax motion this
+     preference is meant to suppress (unlike the WebGL tilt/ripple effects,
+     which correctly stay off — see webgl-hero.js and gallery-webgl.js).
+     Higher specificity than the universal selector wins even under
+     !important, regardless of source order. */
+  .lb, .lb img { transition-duration: 0.32s !important; }
 }

@@ -131,14 +131,21 @@
     lbImg.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
     lbImg.style.opacity = "0.6";
     lbImg.offsetHeight; // force reflow before releasing the transition below
+    // A single rAF isn't reliable here: the forced-reflow start state and this
+    // callback's end state can both land in the same rendering opportunity,
+    // so the browser paints only the end state and the "grow" never shows.
+    // Nesting two rAFs guarantees a frame actually gets painted at the start
+    // state before the transition to the end state is released.
     requestAnimationFrame(function () {
-      // Guards a rare but real race: if close() ran before this frame landed
-      // (very fast tap, or a throttled/backgrounded tab delaying the frame),
-      // applying the fly-in here would silently overwrite the close animation.
-      if (!lb.classList.contains("open")) return;
-      lbImg.style.transition = "transform " + OPEN_MS + "ms var(--ease), opacity " + (OPEN_MS * 0.7) + "ms var(--ease)";
-      lbImg.style.transform = "";
-      lbImg.style.opacity = "1";
+      requestAnimationFrame(function () {
+        // Guards a rare but real race: if close() ran before this frame landed
+        // (very fast tap, or a throttled/backgrounded tab delaying the frame),
+        // applying the fly-in here would silently overwrite the close animation.
+        if (!lb.classList.contains("open")) return;
+        lbImg.style.transition = "transform " + OPEN_MS + "ms var(--ease), opacity " + (OPEN_MS * 0.7) + "ms var(--ease)";
+        lbImg.style.transform = "";
+        lbImg.style.opacity = "1";
+      });
     });
   }
 
