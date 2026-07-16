@@ -15,6 +15,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -25,9 +26,9 @@
     <a href="index.html" class="brand">RM<span>F</span></a>
     <nav>
       <ul class="nav-links">
-        <li><a href="ritratti.html">Ritratto</a></li>
-        <li><a href="passion.html">Passion</a></li>
-        <li><a href="boudoir.html">Boudoir</a></li>
+        <li><a href="#ritratto" data-preview="assets/img/ritratti/thumb/ritratti-02.webp">Ritratto</a></li>
+        <li><a href="#passion" data-preview="assets/img/passion/thumb/passion-07.webp">Passion</a></li>
+        <li><a href="#boudoir" data-preview="assets/img/boudoir/thumb/boudoir-02.webp">Boudoir</a></li>
         <li><a href="info.html">Info</a></li>
       </ul>
     </nav>
@@ -51,76 +52,133 @@
     <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
   </section>
 
-  <!-- INTRO -->
-  <section class="section intro">
-    <div class="container lead-grid">
-      <p class="reveal">La fotografia come sguardo. Persone, luce e istanti che restano.</p>
-      <div class="meta reveal">
-        <p>Dal 2019, da quando ho preso in mano la mia prima macchina fotografica, racconto persone e atmosfere attraverso l'obiettivo. Un percorso nato dalla passione e cresciuto progetto dopo progetto.</p>
-        <p><strong>Disponibile per collaborazioni</strong> — secondo fotografo, eventi e cerimonie — nei weekend e nei festivi.</p>
+  <main>
+    <!-- INTRO -->
+    <section class="section intro">
+      <div class="container lead-grid">
+        <p class="reveal">La fotografia come sguardo. Persone, luce e istanti che restano.</p>
+        <div class="meta reveal">
+          <p>Dal 2019, da quando ho preso in mano la mia prima macchina fotografica, racconto persone e atmosfere attraverso l'obiettivo. Un percorso nato dalla passione e cresciuto progetto dopo progetto.</p>
+          <p><strong>Disponibile per collaborazioni</strong> — secondo fotografo, eventi e cerimonie — nei weekend e nei festivi.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- WORK / CATEGORIES -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="work-head reveal">
-        <h2>Portfolio</h2>
-        <span class="eyebrow">Selezione 2021 — 2026</span>
+    <!-- RITRATTO -->
+    <section class="g3d" id="ritratto">
+      <div class="container">
+        <div class="g3d-head">
+          <div>
+            <span class="eyebrow">01 — Portfolio</span>
+            <h2>Ritratto</h2>
+          </div>
+          <span class="eyebrow">06 scatti</span>
+        </div>
       </div>
-      <div class="cats">
-        <a href="ritratti.html" class="cat reveal">
-          <img src="assets/img/ritratti/thumb/ritratti-02.webp" alt="Ritratto">
-          <span class="count">06</span>
-          <span class="cat-label"><h3>Ritratto</h3><span class="arrow">&#8594;</span></span>
-        </a>
-        <a href="passion.html" class="cat reveal">
-          <img src="assets/img/passion/thumb/passion-07.webp" alt="Passion Projects">
-          <span class="count">09</span>
-          <span class="cat-label"><h3>Passion</h3><span class="arrow">&#8594;</span></span>
-        </a>
-        <a href="boudoir.html" class="cat reveal">
-          <img src="assets/img/boudoir/thumb/boudoir-02.webp" alt="Boudoir">
-          <span class="count">05</span>
-          <span class="cat-label"><h3>Boudoir</h3><span class="arrow">&#8594;</span></span>
-        </a>
+      <div class="g3d-viewport">
+        <div class="g3d-track">
+          <figure class="g3d-item" data-full="assets/img/ritratti/full/ritratti-01.webp"><img src="assets/img/ritratti/thumb/ritratti-01.webp" loading="lazy" alt="Ritratto — Riccardo Moricone 01"></figure>
+          <figure class="g3d-item" data-full="assets/img/ritratti/full/ritratti-02.webp"><img src="assets/img/ritratti/thumb/ritratti-02.webp" loading="lazy" alt="Ritratto — Riccardo Moricone 02"></figure>
+          <figure class="g3d-item" data-full="assets/img/ritratti/full/ritratti-03.webp"><img src="assets/img/ritratti/thumb/ritratti-03.webp" loading="lazy" alt="Ritratto — Riccardo Moricone 03"></figure>
+          <figure class="g3d-item" data-full="assets/img/ritratti/full/ritratti-04.webp"><img src="assets/img/ritratti/thumb/ritratti-04.webp" loading="lazy" alt="Ritratto — Riccardo Moricone 04"></figure>
+          <figure class="g3d-item" data-full="assets/img/ritratti/full/ritratti-05.webp"><img src="assets/img/ritratti/thumb/ritratti-05.webp" loading="lazy" alt="Ritratto — Riccardo Moricone 05"></figure>
+          <figure class="g3d-item" data-full="assets/img/ritratti/full/ritratti-06.webp"><img src="assets/img/ritratti/thumb/ritratti-06.webp" loading="lazy" alt="Ritratto — Riccardo Moricone 06"></figure>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="section contact" id="contatti">
-    <div class="container">
-      <span class="eyebrow reveal">Lavoriamo insieme</span>
-      <div class="big reveal" style="margin-top:18px">
-        <a href="mailto:riccardo.moriconz@gmail.com">Scrivimi&nbsp;&#8594;</a>
-      </div>
-      <div class="contact-row">
-        <div class="contact-item reveal">
-          <span class="eyebrow">Email</span>
-          <a href="mailto:riccardo.moriconz@gmail.com">riccardo.moriconz@gmail.com</a>
-        </div>
-        <div class="contact-item reveal">
-          <span class="eyebrow">Instagram</span>
-          <a href="https://instagram.com/riccardo_moricone" target="_blank" rel="noopener">@riccardo_moricone</a>
-        </div>
-        <div class="contact-item reveal">
-          <span class="eyebrow">Base</span>
-          <span>Aprilia (LT) · Lazio</span>
+    <!-- PASSION -->
+    <section class="g3d" id="passion">
+      <div class="container">
+        <div class="g3d-head">
+          <div>
+            <span class="eyebrow">02 — Portfolio</span>
+            <h2>Passion Projects</h2>
+          </div>
+          <span class="eyebrow">09 scatti</span>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="g3d-viewport">
+        <div class="g3d-track">
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-01.webp"><img src="assets/img/passion/thumb/passion-01.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 01"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-02.webp"><img src="assets/img/passion/thumb/passion-02.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 02"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-03.webp"><img src="assets/img/passion/thumb/passion-03.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 03"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-04.webp"><img src="assets/img/passion/thumb/passion-04.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 04"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-05.webp"><img src="assets/img/passion/thumb/passion-05.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 05"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-06.webp"><img src="assets/img/passion/thumb/passion-06.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 06"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-07.webp"><img src="assets/img/passion/thumb/passion-07.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 07"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-08.webp"><img src="assets/img/passion/thumb/passion-08.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 08"></figure>
+          <figure class="g3d-item" data-full="assets/img/passion/full/passion-09.webp"><img src="assets/img/passion/thumb/passion-09.webp" loading="lazy" alt="Passion Project — Riccardo Moricone 09"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOUDOIR (gated) -->
+    <section class="g3d" id="boudoir" data-gated>
+      <div class="container">
+        <div class="g3d-head">
+          <div>
+            <span class="eyebrow">03 — Portfolio</span>
+            <h2>Boudoir</h2>
+          </div>
+          <span class="eyebrow">05 scatti</span>
+        </div>
+        <div class="notice">
+          <span>⚠︎</span>
+          <span><b>Contenuti per adulti.</b> Fotografia artistica di nudo e boudoir, realizzata con il pieno consenso dei soggetti ritratti.</span>
+        </div>
+        <div class="gate">
+          <div class="gate-bg" style="background-image:url('assets/img/boudoir/thumb/boudoir-02.webp')"></div>
+          <div class="gate-copy">
+            <p>Questa sezione contiene fotografia artistica di nudo. Continua solo se hai un'età idonea a visualizzare contenuti per adulti.</p>
+            <button class="gate-enter" type="button">Continua &#8594;</button>
+          </div>
+        </div>
+      </div>
+      <div class="g3d-viewport">
+        <div class="g3d-track">
+          <figure class="g3d-item" data-full="assets/img/boudoir/full/boudoir-01.webp"><img src="assets/img/boudoir/thumb/boudoir-01.webp" loading="lazy" alt="Boudoir — Riccardo Moricone 01"></figure>
+          <figure class="g3d-item" data-full="assets/img/boudoir/full/boudoir-02.webp"><img src="assets/img/boudoir/thumb/boudoir-02.webp" loading="lazy" alt="Boudoir — Riccardo Moricone 02"></figure>
+          <figure class="g3d-item" data-full="assets/img/boudoir/full/boudoir-03.webp"><img src="assets/img/boudoir/thumb/boudoir-03.webp" loading="lazy" alt="Boudoir — Riccardo Moricone 03"></figure>
+          <figure class="g3d-item" data-full="assets/img/boudoir/full/boudoir-04.webp"><img src="assets/img/boudoir/thumb/boudoir-04.webp" loading="lazy" alt="Boudoir — Riccardo Moricone 04"></figure>
+          <figure class="g3d-item" data-full="assets/img/boudoir/full/boudoir-05.webp"><img src="assets/img/boudoir/thumb/boudoir-05.webp" loading="lazy" alt="Boudoir — Riccardo Moricone 05"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contatti">
+      <div class="container">
+        <span class="eyebrow reveal">Lavoriamo insieme</span>
+        <div class="big reveal" style="margin-top:18px">
+          <a href="mailto:riccardo.moriconz@gmail.com">Scrivimi&nbsp;&#8594;</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-item reveal">
+            <span class="eyebrow">Email</span>
+            <a href="mailto:riccardo.moriconz@gmail.com">riccardo.moriconz@gmail.com</a>
+          </div>
+          <div class="contact-item reveal">
+            <span class="eyebrow">Instagram</span>
+            <a href="https://instagram.com/riccardo_moricone" target="_blank" rel="noopener">@riccardo_moricone</a>
+          </div>
+          <div class="contact-item reveal">
+            <span class="eyebrow">Base</span>
+            <span>Aprilia (LT) · Lazio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <a href="index.html" class="brand">RM<span>F</span></a>
       <nav>
-        <a href="ritratti.html">Ritratto</a>
-        <a href="passion.html">Passion</a>
-        <a href="boudoir.html">Boudoir</a>
+        <a href="#ritratto">Ritratto</a>
+        <a href="#passion">Passion</a>
+        <a href="#boudoir">Boudoir</a>
         <a href="info.html">Info</a>
       </nav>
       <small>© 2026 Riccardo Moricone</small>
@@ -128,5 +186,8 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/webgl-hero.js"></script>
+  <script type="module" src="assets/js/experience.js"></script>
+  <script type="module" src="assets/js/gallery-webgl.js"></script>
 </body>
 </html>
