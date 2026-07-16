@@ -1,5 +1,7 @@
 # Riccardo Moricone — Portfolio
 
+**Live:** https://moriconz.github.io/portfolio/
+
 ## Cos'è e perché
 
 Il portfolio fotografico di Riccardo Moricone, ripensato da zero come esperienza web immersiva invece che come galleria statica. L'obiettivo non era solo "mostrare le foto", ma renderle qualcosa da *attraversare*: uno scroll verticale unico che rivela Ritratto, Passion Projects e Boudoir uno dopo l'altro, con una vera camera 3D (WebGL) che dà profondità reale alle immagini — tilt prospettico, increspature d'acqua al passaggio del mouse, un'onda che si propaga quando clicchi — invece delle solite animazioni CSS che imitano il 3D senza esserlo davvero.
@@ -22,7 +24,6 @@ assets/
   js/experience.js    Solo index.html: Lenis (smooth scroll desktop) + GSAP ScrollTrigger (reveal, gate Boudoir, cursore, anteprima nav)
   js/gallery-webgl.js Solo index.html, desktop: ogni foto della griglia diventa un piano 3D reale (camera WebGL condivisa) con tilt prospettico, effetto acqua/increspatura al passaggio del mouse e una "goccia nello stagno" che si propaga alle foto vicine al click
   img/                Immagini ottimizzate (WebP, thumb + full) + og-image
-AGGIUNGERE-FOTO-VIDEO.md   Guida passo-passo per caricare nuovi contenuti
 ```
 
 ## L'esperienza 3D, e perché è costruita così
@@ -56,28 +57,7 @@ python3 -m http.server 8000
 # poi apri http://localhost:8000
 ```
 
-## Pubblicare su GitHub Pages
-
-Il repository è già collegato a `https://github.com/Moriconz/portfolio`. Per pubblicare un aggiornamento:
-
-```bash
-git add -A
-git commit -m "Descrizione della modifica"
-git push
-```
-
-Se le GitHub Pages non sono ancora attive su questo repo: **Settings → Pages** → *Source: Deploy from a branch* → branch `main`, cartella `/ (root)` → **Save**. Dopo 1–2 minuti il sito è online su `https://moriconz.github.io/portfolio/`.
-
-### Dominio personalizzato (opzionale)
-
-Se vuoi `riccardomoricone.com`: compralo (Namecheap, Aruba…), poi in Settings → Pages → *Custom domain*. Aggiungo io il file `CNAME` quando hai il dominio.
-
-## Aggiungere foto o video
-
-Vedi **[AGGIUNGERE-FOTO-VIDEO.md](AGGIUNGERE-FOTO-VIDEO.md)** — guida passo-passo con i comandi di ottimizzazione e dove inserire i nuovi file, sia sulla home sia sulle pagine di categoria.
-
-## Note
+## Contatti
 
 - **Email:** riccardo.moriconz@gmail.com
 - **Instagram:** [@riccardo_moricone](https://instagram.com/riccardo_moricone)
-- Peso totale immagini: ~12 MB (da 250+ MB di originali).

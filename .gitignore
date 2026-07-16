@@ -3,3 +3,6 @@
 Thumbs.db
 *.log
 node_modules/
+
+# Note operative personali — mai da pubblicare
+NOTE-PRIVATE.md
