@@ -1,8 +1,13 @@
 /* ============================================================
    Riccardo Moricone — Scroll Experience
-   Lenis smooth scroll (desktop only) + GSAP ScrollTrigger 3D
-   gallery reveals + boudoir gate + custom cursor.
-   Degrades to native scroll + simple reveals on touch / reduced-motion.
+   GSAP ScrollTrigger 3D gallery reveals + boudoir gate + custom cursor,
+   all driven off the browser's own native scroll — no JS scroll-hijacking.
+   A prior version used Lenis for a smoothed scroll feel on desktop; it was
+   removed because overriding native scroll is exactly the kind of thing
+   Safari's compositor punishes hardest, and it was the main remaining
+   source of scroll jank there. Native scroll is fast and identical on
+   every browser/device by construction, which is also what "same effects
+   everywhere" requires.
    ============================================================ */
 (function () {
   "use strict";
@@ -19,33 +24,14 @@
     var ScrollTrigger = stMod.ScrollTrigger || stMod.default;
     gsap.registerPlugin(ScrollTrigger);
 
-    if (!reduceMotion && pointerFine) {
-      try {
-        var LenisMod = await import("https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs");
-        var Lenis = LenisMod.default || LenisMod;
-        var lenis = new Lenis({ duration: 1.05, smoothWheel: true });
-        lenis.on("scroll", ScrollTrigger.update);
-        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-        gsap.ticker.lagSmoothing(0);
-        window.__lenis = lenis;
-      } catch (e) { /* native scroll fallback */ }
-    }
-
     setupNav(gsap);
     setupGalleries(gsap, ScrollTrigger);
     setupBoudoirGate(gsap, ScrollTrigger);
     if (pointerFine && !reduceMotion) { setupCursor(); setupNavPreview(); }
 
-    // Lenis takes over the scrollbar on init; the browser's native jump to
-    // a URL hash on load can happen before or get overridden, so redo it here.
     if (location.hash) {
       var target = document.getElementById(location.hash.slice(1));
-      if (target) {
-        requestAnimationFrame(function () {
-          if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
-          else target.scrollIntoView();
-        });
-      }
+      if (target) requestAnimationFrame(function () { target.scrollIntoView(); });
     }
   }
 
@@ -62,8 +48,7 @@
         // A click-triggered scroll never fires mouseleave, so the hover preview would stay stuck open.
         var preview = document.querySelector(".nav-preview");
         if (preview) preview.classList.remove("show");
-        if (window.__lenis) window.__lenis.scrollTo(target, { offset: -20, duration: 1.2 });
-        else target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
