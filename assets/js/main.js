@@ -63,6 +63,7 @@
   var lbImg = lb.querySelector("img");
   var counter = lb.querySelector(".lb-counter");
   var current = 0;
+  var SLIDE_MS = 280;
 
   function show(i) {
     current = (i + triggers.length) % triggers.length;
@@ -76,33 +77,102 @@
       var pre = new Image(); pre.src = t.getAttribute("data-full");
     });
   }
-  function open(i) { show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
-  function close() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+
+  // Shared navigation animation for buttons, arrow keys and swipe alike: the
+  // current photo slides out in the given direction, the next one slides in
+  // from the opposite edge. dir: 1 = next (left), -1 = previous (right).
+  function slide(dir) {
+    lbImg.style.transition = "transform " + SLIDE_MS + "ms var(--ease), opacity " + SLIDE_MS + "ms var(--ease)";
+    lbImg.style.transform = "translateX(" + dir * -70 + "px)";
+    lbImg.style.opacity = "0";
+    setTimeout(function () {
+      show(current + dir);
+      lbImg.style.transition = "none";
+      lbImg.style.transform = "translateX(" + dir * 70 + "px)";
+      lbImg.offsetHeight; // force reflow so the slide-in below actually animates
+      lbImg.style.transition = "transform " + SLIDE_MS + "ms var(--ease), opacity " + SLIDE_MS + "ms var(--ease)";
+      lbImg.style.transform = "translateX(0)";
+      lbImg.style.opacity = "1";
+    }, SLIDE_MS);
+  }
+
+  // Opens with the clicked thumbnail visually growing into the full photo
+  // (FLIP: measure the thumbnail's box, start the lightbox image transformed
+  // to match it, then let it transition back to its natural centered size).
+  function open(i, sourceImg) {
+    show(i);
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (!sourceImg) return;
+    var startRect = sourceImg.getBoundingClientRect();
+    var ready = lbImg.complete ? Promise.resolve() : new Promise(function (res) { lbImg.onload = res; });
+    ready.then(function () {
+      requestAnimationFrame(function () {
+        var endRect = lbImg.getBoundingClientRect();
+        var dx = (startRect.left + startRect.width / 2) - (endRect.left + endRect.width / 2);
+        var dy = (startRect.top + startRect.height / 2) - (endRect.top + endRect.height / 2);
+        var sx = startRect.width / endRect.width, sy = startRect.height / endRect.height;
+        lbImg.style.transition = "none";
+        lbImg.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
+        lbImg.style.opacity = "0.5";
+        lbImg.offsetHeight;
+        lbImg.style.transition = "transform 0.45s var(--ease), opacity 0.3s var(--ease)";
+        lbImg.style.transform = "";
+        lbImg.style.opacity = "1";
+      });
+    });
+  }
+
+  function close() {
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    lbImg.style.transition = "";
+    lbImg.style.transform = "";
+    lbImg.style.opacity = "";
+  }
 
   triggers.forEach(function (el, i) {
-    el.addEventListener("click", function () { open(i); });
+    el.addEventListener("click", function () { open(i, el.querySelector("img")); });
   });
 
   lb.querySelector(".lb-close").addEventListener("click", close);
-  lb.querySelector(".prev").addEventListener("click", function () { show(current - 1); });
-  lb.querySelector(".next").addEventListener("click", function () { show(current + 1); });
+  lb.querySelector(".prev").addEventListener("click", function () { slide(-1); });
+  lb.querySelector(".next").addEventListener("click", function () { slide(1); });
   lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
 
   document.addEventListener("keydown", function (e) {
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") close();
-    else if (e.key === "ArrowRight") show(current + 1);
-    else if (e.key === "ArrowLeft") show(current - 1);
+    else if (e.key === "ArrowRight") slide(1);
+    else if (e.key === "ArrowLeft") slide(-1);
   });
 
-  /* swipe on touch */
-  var x0 = null;
-  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-    x0 = null;
+  /* Swipe on touch — the photo follows the finger in real time, then either
+     completes the slide transition (past the threshold) or snaps back. */
+  var dragging = false, dragStartX = 0, dragX = 0;
+  lb.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) return;
+    dragging = true;
+    dragStartX = e.touches[0].clientX;
+    lbImg.style.transition = "none";
+  }, { passive: true });
+  lb.addEventListener("touchmove", function (e) {
+    if (!dragging) return;
+    dragX = e.touches[0].clientX - dragStartX;
+    lbImg.style.transform = "translateX(" + dragX + "px)";
+    lbImg.style.opacity = String(Math.max(1 - Math.abs(dragX) / 400, 0.5));
+  }, { passive: true });
+  lb.addEventListener("touchend", function () {
+    if (!dragging) return;
+    dragging = false;
+    var dx = dragX; dragX = 0;
+    if (Math.abs(dx) > 60) {
+      slide(dx < 0 ? 1 : -1);
+    } else {
+      lbImg.style.transition = "transform 0.25s var(--ease), opacity 0.25s var(--ease)";
+      lbImg.style.transform = "translateX(0)";
+      lbImg.style.opacity = "1";
+    }
   }, { passive: true });
 
 })();
