@@ -162,6 +162,8 @@ body.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotat
 .intro .meta { color: var(--muted); font-size: 15px; }
 .intro .meta strong { color: var(--text); font-weight: 600; }
 .intro .meta p + p { margin-top: 16px; }
+.gear-list { list-style: none; }
+.gear-list li + li { margin-top: 14px; }
 
 /* ---------- Featured / category cards ---------- */
 .work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(34px, 5vw, 60px); flex-wrap: wrap; }
