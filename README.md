@@ -4,15 +4,16 @@
 
 ## Cos'è e perché
 
-Il portfolio fotografico di Riccardo Moricone, ripensato da zero come esperienza web immersiva invece che come galleria statica. L'obiettivo non era solo "mostrare le foto", ma renderle qualcosa da *attraversare*: uno scroll verticale unico che rivela Ritratto, Passion Projects e Boudoir uno dopo l'altro, con una vera camera 3D (WebGL) che dà profondità reale alle immagini — tilt prospettico, increspature d'acqua al passaggio del mouse, un'onda che si propaga quando clicchi — invece delle solite animazioni CSS che imitano il 3D senza esserlo davvero.
+Il portfolio fotografico di Riccardo Moricone, ripensato da zero come esperienza web immersiva invece che come galleria statica. L'obiettivo non era solo "mostrare le foto", ma renderle qualcosa da *attraversare*: uno scroll verticale unico che rivela Ritratto, Matrimonio, Passion Projects e Boudoir uno dopo l'altro, con una vera camera 3D (WebGL) che dà profondità reale alle immagini — tilt prospettico, increspature d'acqua al passaggio del mouse, un'onda che si propaga quando clicchi — invece delle solite animazioni CSS che imitano il 3D senza esserlo davvero.
 
 Resta comunque un sito statico, senza framework né build step: la parte "spettacolare" è tutta un miglioramento progressivo sopra un markup semplice, così il sito funziona (e resta veloce) anche su chi non può correre gli effetti pesanti.
 
 ## Struttura
 
 ```
-index.html        Home: hero WebGL + scroll cinematico che rivela Ritratto → Passion → Boudoir (gated) → Contatti
+index.html        Home: hero WebGL + scroll cinematico che rivela Ritratto → Matrimonio → Passion → Boudoir (gated) → Contatti
 ritratti.html     Galleria Ritratto (pagina semplice, deep-link/SEO)
+matrimonio.html   Galleria Matrimonio (pagina semplice, deep-link/SEO)
 passion.html      Galleria Passion Projects (pagina semplice, deep-link/SEO)
 boudoir.html      Galleria Boudoir, noindex, con avviso contenuti adulti
 info.html         Bio + disponibilità collaborazioni
